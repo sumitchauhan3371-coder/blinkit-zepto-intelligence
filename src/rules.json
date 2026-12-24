@@ -1,0 +1,31 @@
+{
+  "topics": [
+    ["Support", "support|customer (?:care|service|help)|chat(?:bot)?|no (?:response|reply)|contact (?:them|customer)|helpline|ticket|agent|representative|सपोर्ट|कस्टमर केयर", "Route repeated contacts to one owner and track how many tickets reopen within 48 hours."],
+    ["Refunds & returns", "refund\\w*|money back|return(?:ed|s|ing)?|replac(?:e|ement)\\w*|reimbursement|रिफंड|रिफ़ंड|वापस|(?:paise|paisa|pese) (?:wapas|vapas)", "Show the refund stage and expected credit date. Track credits that miss the promised date."],
+    ["Prices & fees", "fees?|charg\\w*|pric\\w*|expensive|overcost|discount\\w*|coupon\\w*|cashback|overcharg\\w*|hidden cost|mrp|handling|mehenga|mahanga|महंगा|शुल्क|चार्ज|कीमत", "Display the full payable amount before checkout. Check fee-related contacts per 1,000 completed orders in a trial."],
+    ["Delivery time", "late|delay\\w*|waiting|waited|eta|too long|on time|[0-9]+ *(?:min\\w*|hours?|hrs?)|slow delivery|(?:order|package|item) never arrived|never delivered|not delivered|der se|देर|देरी|मिनट|घंटे", "Compare promised and actual delivery times. Test proactive updates when an order is running late."],
+    ["Order accuracy", "miss(?:ing|ed)|wrong (?:order|item|product|quantity|delivery)|different (?:item|product)|incomplete|not received|less quantity|empty (?:bag|box|packet)|item (?:nahi|nhi)|galat|गलत|गायब|नहीं मिला", "Add a scan at bag sealing for frequently missed items. Monitor item discrepancies per 1,000 orders."],
+    ["Quality", "quality|damag\\w*|expir\\w*|rotten|stale|spoilt|spoiled|brok\\w*|leak\\w*|fresh\\w*|fake|defective|fungus|kharab (?:saman|item|product)|sada hua|खराब सामान|सड़ा|एक्सपायर", "Review repeat product complaints by lot and add expiry checks. Track replacement requests per unit sold."],
+    ["Payments", "payment\\w*|paid|charged twice|upi|debited|deduct\\w*|transaction\\w*|wallet|card|paisa|paise|पैसे|भुगतान|पेमेंट", "Match failed checkouts to pending debits. Track automatic reversal time and repeat payment attempts."],
+    ["App issues", "crash\\w*|glitch\\w*|bug(?:s|gy)?|freez\\w*|login|log in|stuck|not working|loading|lagging|otp|technical issue|unable to (?:open|login|log in)|nahi chal|खुल नहीं|नहीं चल", "Compare crash-free sessions by build and device. Test the most reported blocked steps before rollout."],
+    ["Cancellations", "cancel\\w*|रद्द|कैंसल", "Separate store cancellations from customer requests. Review stock checks and the cutoff for edits."]
+  ],
+  "aliases": {
+    "not good": ["not nice","nahi acha","accha nahi","achha nahi","अच्छा नहीं","अच्छी नहीं"],
+    "no refund": ["refund nahi mila","refund nhi mila","paise wapas nahi mile","रिफंड नहीं मिला","पैसे वापस नहीं मिले"],
+    "money deducted": ["paise kat gaye","paisa kat gaya","पैसे कट गए"],
+    "late delivery": ["delivery late","der se aaya","der se mila","देर से आया","डिलीवरी लेट","देरी"],
+    "missing item": ["item nahi mila","item nhi mila","सामान नहीं मिला"],
+    "wrong item": ["galat saman","galat item","गलत सामान"],
+    "app not working": ["app nahi chal raha","ऐप नहीं चल रहा"],
+    "very bad": ["bahut kharab","bahut bekar","bahut bura","bakwas","bekaar","bekar","बकवास","बहुत खराब","बेकार","खराब"],
+    "excellent": ["bahut accha","bahut acha","bahut badhiya","badiya","badhiya","बहुत अच्छा","बढ़िया","शानदार"],
+    "good": ["accha","achha","acha","अच्छा","अच्छी"],
+    "fast delivery": ["jaldi delivery","jaldi aaya","जल्दी आया","तेज डिलीवरी"],
+    "support": ["सपोर्ट","कस्टमर केयर"],
+    "refund": ["रिफंड","रिफ़ंड"],
+    "expensive": ["mehenga","mahanga","महंगा"],
+    "no": ["nahi","nhi","नहीं"]
+  },
+  "switch": "switch(?:ed|ing)? (?:over )?to|mov(?:e|ed|ing) to|shift(?:ed|ing)? to|instead of|rather use|prefer|better (?:than|to use)|use .{0,18} instead|से बेहतर"
+}

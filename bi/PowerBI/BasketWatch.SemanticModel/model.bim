@@ -1,0 +1,263 @@
+{
+  "name": "BasketWatch",
+  "compatibilityLevel": 1600,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "Feedback",
+        "lineageTag": "63325029-c81b-5e3a-80b7-25c6bdeec1fc",
+        "columns": [
+          {
+            "name": "Week",
+            "dataType": "string",
+            "sourceColumn": "Week",
+            "lineageTag": "e1fd1014-9d2f-5fef-8a46-bf3732fbda46",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Brand",
+            "dataType": "string",
+            "sourceColumn": "Brand",
+            "lineageTag": "35ca02d8-e898-5bca-9d50-aae45c35fa4c",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "Topic",
+            "dataType": "string",
+            "sourceColumn": "Topic",
+            "lineageTag": "65e0e2c6-9b0c-5f35-8665-d2beb2cf001f",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "ReviewsN",
+            "dataType": "int64",
+            "sourceColumn": "ReviewsN",
+            "lineageTag": "cfff7694-8e98-56a4-a77b-2bb9d432bb14",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "LowN",
+            "dataType": "int64",
+            "sourceColumn": "LowN",
+            "lineageTag": "d0f47cfc-6be2-59a9-8be3-1afdfa1b0532",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "MixedN",
+            "dataType": "int64",
+            "sourceColumn": "MixedN",
+            "lineageTag": "f8685940-557d-5b47-91ab-c7ccf4068928",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "HighN",
+            "dataType": "int64",
+            "sourceColumn": "HighN",
+            "lineageTag": "5e904dbb-45a3-51dc-b6d0-a94794d095cb",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "StarsN",
+            "dataType": "int64",
+            "sourceColumn": "StarsN",
+            "lineageTag": "4dcf014a-c25d-57bc-ba26-1d701fadfe51",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "RivalN",
+            "dataType": "int64",
+            "sourceColumn": "RivalN",
+            "lineageTag": "b3a2c7e6-8c32-5a9f-bb5e-7d70a0f80a16",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "PreferenceN",
+            "dataType": "int64",
+            "sourceColumn": "PreferenceN",
+            "lineageTag": "98104036-045f-5b68-be33-eb66a1763ef1",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "MatchedN",
+            "dataType": "int64",
+            "sourceColumn": "MatchedN",
+            "lineageTag": "cc1d8794-e801-5347-98db-8167ebc6bb1c",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "TaggedN",
+            "dataType": "int64",
+            "sourceColumn": "TaggedN",
+            "lineageTag": "bf926ba7-eb99-52f5-aaec-8a8a3ef4602f",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Age",
+            "dataType": "int64",
+            "sourceColumn": "Age",
+            "lineageTag": "8070e85f-77fb-577c-a698-a8721ba2f837",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "Hits",
+            "dataType": "int64",
+            "sourceColumn": "Hits",
+            "lineageTag": "94aa6ecb-63a1-5451-8ab3-a76fcd925d5c",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          },
+          {
+            "name": "AlertN",
+            "dataType": "int64",
+            "sourceColumn": "AlertN",
+            "lineageTag": "bce73013-84f7-5d03-95f1-83b0189f62e9",
+            "summarizeBy": "none",
+            "formatString": "0",
+            "isHidden": true
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Feedback",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Encoded = Text.Combine({\"V2VlayxCcmFuZCxUb3BpYyxSZXZpZXdzTixMb3dOLE1peGVkTixIaWdoTixTdGFyc04sUml2YWxOLFByZWZlcmVuY2VOLE1hdGNoZWROLFRhZ2dlZE4sQWdlLEhpdHMsQWxlcnROCjIwMjYtMDUtMTEsQmxpbmtpdCxTdXBwb3J0LDIxLDE3LDEsMywzNSwwLDAsMTgsMTYsMTEsNSwwCjIwMjYtMDUtMTEsQmxpbmtpdCxSZWZ1bmRzICYgcmV0dXJucywyMSwxNywxLDMsMzUsMCwwLDE4LDE2LDExLDUsMAoyMDI2LTA1LTExLEJsaW5raXQsUHJpY2VzICYgZmVlcywyMSwxNywxLDMsMzUsMCwwLDE4LDE2LDExLDIsMAoyMDI2LTA1LTExLEJsaW5raXQsRGVsaXZlcnkgdGltZSwyMSwxNywxLDMsMzUsMCwwLDE4LDE2LDExLDIsMAoyMDI2LTA1LTExLEJsaW5raXQsT3JkZXIgYWNjdXJhY3ksMjEsMTcsMSwzLDM1LDAsMCwxOCwxNiwxMSw1LDAKMjAyNi0wNS0xMSxCbGlua2l0LFF1YWxpdHksMjEsMTcsMSwzLDM1LDAsMCwxOCwxNiwxMSw0LDAKMjAyNi0wNS0xMSxCbGlua2l0LFBheW1lbnRzLDIxLDE3LDEsMywzNSwwLDAsMTgsMTYsMTEsNiwwCjIwMjYtMDUtMTEsQmxpbmtpdCxBcHAgaXNzdWVzLDIxLDE3LDEsMywzNSwwLDAsMTgsMTYsMTEsMiwwCjIwMjYtMDUtMTEsQmxpbmtpdCxDYW5jZWxsYXRpb25zLDIxLDE3LDEsMywzNSwwLDAsMTgsMTYsMTEsMSwwCjIwMjYtMDUtMTEsWmVwdG8sU3VwcG9ydCw0ODksNDA4LDcsNzQsNzk1LDI5LDYsNDU1LDM2MiwxMSwxOTMsMAoyMDI2LTA1LTExLFplcHRvLFJlZnVuZHMgJiByZXR1cm5zLDQ4OSw0MDgsNyw3NCw3OTUsMjksNiw0NTUsMzYyLDExLDEwNywwCjIwMjYtMDUtMTEsWmVwdG8sUHJpY2VzICYgZmVlcyw0ODksNDA4LDcsNzQsNzk1LDI5LDYsNDU1LDM2MiwxMSwyNywwCjIwMjYtMDUtMTEsWmVwdG8sRGVsaXZlcnkgdGltZSw0ODksNDA4LDcsNzQsNzk1LDI5LDYsNDU1LDM2MiwxMSwxNDIsMAoyMDI2LTA1LTExLFplcHRvLE9yZGVyIGFjY3VyYWN5LDQ4OSw0MDgsNyw3NCw3OTUsMjksNiw0NTUsMzYyLDExLDMyLDAKMjAyNi0wNS0xMSxaZXB0byxRdWFsaXR5LDQ4OSw0MDgsNyw3NCw3OTUsMjksNiw0NTUsMzYyLDExLDk5LDAKMjAyNi0wNS0xMSxaZXB0byxQYXltZW50cyw0ODksNDA4LDcsNzQsNzk1LDI5LDYsNDU1LDM2MiwxMSwyOCwwCjIwMjYtMDUtMTEsWmVwdG8sQXBwIGlzc3Vlcyw0ODksNDA4LDcsNzQsNzk1LDI5LDYsNDU1LDM2MiwxMSwyNSwwCjIwMjYtMDUtMTEsWmVwdG8sQ2FuY2VsbGF0aW9ucyw0ODksNDA4LDcsNzQsNzk1LDI5LDYsNDU1LDM2MiwxMSw0OCwwCjIwMjYtMDUtMTgsQmxpbmtpdCxTdXBwb3J0LDIwLDE1LDIsMywzNiwwLDAsMTMsMTQsMTAsNywwCjIwMjYtMDUtMTgsQmxpbmtpdCxSZWZ1bmRzICYgcmV0dXJucywyMCwxNSwyLDMsMzYsMCwwLDEzLDE0LDEwLDYsMAoyMDI2LTA1LTE4LEJsaW5raXQsUHJpY2VzICYgZmVlcywyMCwxNSwyLDMsMzYsMCwwLDEzLDE0LDEwLDQsMAoyMDI2LTA1LTE4LEJsaW5raXQsRGVsaXZlcnkgdGltZSwyMCwxNSwyLDMsMzYsMCwwLDEzLDE0LDEwLDUsMAoyMDI2LTA1LTE4LEJsaW5raXQsT3JkZXIgYWNjdXJhY3ksMjAsMTUsMiwzLDM2LDAsMCwxMywxNCwxMCw0LDAKMjAyNi0wNS0xOCxCbGlua2l0LFF1YWxpdHksMjAsMTUsMiwzLDM2LDAsMCwxMywxNCwxMCwyLDAKMjAyNi0wNS0xOCxCbGlua2l0LFBheW1lbnRzLDIwLDE1LDIsMywzNiwwLDAsMTMsMTQsMTAsNCwwCjIwMjYtMDUtMTgsQmxpbmtpdCxBcHAgaXNzdWVzLDIwLDE1LDIsMywzNiwwLDAsMTMsMTQsMTAsMSwwCjIwMjYtMDUtMTgsQmxpbmtpdCxDYW5jZWxsYXRpb25zLDIwLDE1LDIsMywzNiwwLDAsMTMsMTQsMTAsMiwwCjIwMjYtMDUtMTgsWmVwdG8sU3VwcG9ydCw1MzUsNDYwLDcsNjgsODMwLDI0LDYsNDg4LDQwMiwxMCwxODcsMAoyMDI2LTA1LTE4LFplcHRvLFJlZnVuZHMgJiByZXR1cm5zLDUzNSw0NjAsNyw2OCw4MzAsMjQsNiw0ODgsNDAyLDEwLDEyMiwwCjIwMjYtMDUtMTgsWmVwdG8sUHJpY2VzICYgZmVlcyw1MzUsNDYwLDcsNjgsODMwLDI0LDYsNDg4LDQwMiwxMCwzOCwwCjIwMjYtMDUtMTgsWmVwdG8sRGVsaXZlcnkgdGltZSw1MzUsNDYwLDcsNjgsODMwLDI0LDYsNDg4LDQwMiwxMCwxNTAsMAoyMDI2LTA1LTE4LFplcHRvLE9yZGVyIGFjY3VyYWN5LDUzNSw0NjAsNyw2OCw4MzAsMjQsNiw0ODgsNDAyLDEwLDUxLDAKMjAyNi0wNS0xOCxaZXB0byxRdWFsaXR5LDUzNSw0NjAsNyw2OCw4MzAsMjQsNiw0ODgsNDAyLDEwLDEyOCwwCjIwMjYtMDUtMTgsWmVwdG8sUGF5bWVudHMsNTM1LDQ2MCw3LDY4LDgzMCwyNCw2LDQ4OCw0MDIsMTAsMzgsMAoyMDI2LTA1LTE4LFplcHRvLEFwcCBpc3N1ZXMsNTM1LDQ2MCw3LDY4LDgzMCwyNCw2LDQ4OCw0MDIsMTAsMjUsMAoyMDI2LTA1LTE4LFplcHRvLENhbmNlbGxhdGlvbnMsNTM1LDQ2MCw3LDY4LDgzMCwyNCw2LDQ4OCw0MDIsMTAsNTAsMAoyMDI2LTA1LTI1LEJsaW5raXQsU3VwcG9ydCwyOSwyMSwyLDYsNTgsMCwwLDI2LDIxLDksMTAsMAoyMDI2LTA1LTI1LEJsaW5raXQsUmVmdW5kcyAmIHJldHVybnMsMjksMjEsMiw2LDU4LDAsMCwyNiwyMSw5LDE0LDAKMjAyNi0wNS0yNSxCbGlua2l0LFByaWNlcyAmIGZlZXMsMjksMjEsMiw2LDU4LDAsMCwyNiwyMSw5LDYsMAoyMDI2LTA1LTI1LEJsaW5raXQsRGVsaXZlcnkgdGltZSwyOSwyMSwyLDYsNTgsMCwwLDI2LDIxLDksNSwwCjIwMjYtMDUtMjUsQmxpbmtpdCxPcmRlciBhY2N1cmFjeSwyOSwyMSwyLDYsNTgsMCwwLDI2LDIxLDksMiwwCjIwMjYtMDUtMjUsQmxpbmtpdCxRdWFsaXR5LDI5LDIxLDIsNiw1OCwwLDAsMjYsMjEsOSw1LDAKMjAyNi0wNS0yNSxCbGlua2l0LFBheW1lbnRzLDI5LDIxLDIsNiw1OCwwLDAsMjYsMjEsOSw1LDAKMjAyNi0wNS0yNSxCbGlua2l0LEFwcCBpc3N1ZXMsMjksMjEsMiw2LDU4LDAsMCwyNiwyMSw5LDAsMAoyMDI2LTA1LTI1LEJsaW5raXQsQ2FuY2VsbGF0aW9ucywyOSwyMSwyLDYsNTgsMCwwLDI2LDIxLDksMSwwCjIwMjYtMDUtMjUsWmVwdG8sU3VwcG9ydCw0MzMsMzU4LDUsNzAsNzIxLDIwLDIsNDAzLDMwOCw5LDE0NSwwCjIwMjYtMDUtMjUsWmVwdG8sUmVmdW5kcyAmIHJldHVybnMsNDMzLDM1OCw1LDcwLDcyMSwyMCwyLDQwMywzMDgsOSw5MSwwCjIwMjYtMDUtMjUsWmVwdG8sUHJpY2VzICYgZmVlcyw0MzMsMzU4LDUsNzAsNzIxLDIwLDIsNDAzLDMwOCw5LDI2LDAKMjAyNi0wNS0yNSxaZXB0byxEZWxpdmVyeSB0aW1lLDQzMywzNTgsNSw3MCw3MjEsMjAsMiw0MDMsMzA4LDksOTYsMAoyMDI2LTA1LTI1LFplcHRvLE9yZGVyIGFjY3VyYWN5LDQzMywzNTgsNSw3MCw3MjEsMjAsMiw0MDMsMzA4LDksNDMsMAoyMDI2LTA1LTI1LFplcHRvLFF1YWxpdHksNDMzLDM1OCw1LDcwLDcyMSwyMCwyLDQwMywzMDgsOSwxMDYsMAoyMDI2LTA1LTI1LFplcHRvLFBheW1lbnRzLDQzMywzNTgsNSw3MCw3MjEsMjAsMiw0MDMsMzA4LDksMzEsMAoyMDI2LTA1LTI1LFplcHRvLEFwcCBpc3N1ZXMsNDMzLDM1OCw1LDcwLDcyMSwyMCwyLDQwMywzMDgsOSwxOCwwCjIwMjYtMDUtMjUsWmVwdG8sQ2FuY2VsbGF0aW9ucyw0MzMsMzU4LDUsNzAsNzIxLDIwLDIsNDAzLDMwOCw5LDM0LDAKMjAyNi0wNi0wMSxCbGlua2l0LFN1cHBvcnQsNDAsMzIsMCw4LDc1LDAsMCwzNiwyOCw4LDExLDAKMjAyNi0wNi0wMSxCbGlua2l0LFJlZnVuZHMgJiByZXR1cm5zLDQwLDMyLDAsOCw3NSwwLDAsMzYsMjgsOCwxNiwwCjIwMjYtMDYtMDEsQmxpbmtpdCxQcmljZXMgJiBmZWVzLDQwLDMyLDAsOCw3NSwwLDAsMzYsMjgsOCw5LDAKMjAyNi0wNi0wMSxCbGlua2l0LERlbGl2ZXJ5IHRpbWUsNDAsMzIsMCw4LDc1LDAsMCwzNiwyOCw4LDQsMAoyMDI2LTA2LTAxLEJsaW5raXQsT3JkZXIgYWNjdXJhY3ksNDAsMzIsMCw4LDc1LDAsMCwzNiwyOCw4LDMsMAoyMDI2LTA2LTAxLEJsaW5raXQsUXVhbGl0eSw0MCwzMiwwLDgsNzUsMCwwLDM2LDI4LDgsMTEsMAoyMDI2LTA2LTAxLEJsaW5raXQsUGF5bWVudHMsNDAsMzIsMCw4LDc1LDAsMCwzNiwyOCw4LDYsMAoyMDI2LTA2LTAxLEJsaW5raXQsQXBwIGlzc3Vlcyw0MCwzMiwwLDgsNzUsMCwwLDM2LDI4LDgsMiwwCjIwMjYtMDYtMDEsQmxpbmtpdCxDYW5jZWxsYXRpb25zLDQwLDMyLDAsOCw3NSwwLDAsMzYsMjgsOCw0LDAKMjAyNi0wNi0wMSxaZXB0byxTdXBwb3J0LDQxOCwzMjEsMTYsODEsNzgzLDE3LDUsMzc0LDI3Nyw4LDExNywwCjIwMjYtMDYtMDEsWmVwdG8sUmVmdW5kcyAmIHJldHVybnMsNDE4LDMyMSwxNiw4MSw3ODMsMTcsNSwzNzQsMjc3LDgsOTYsMAoyMDI2LTA2LTAxLFplcHRvLFByaWNlcyAmIGZlZXMsNDE4LDMyMSwxNiw4MSw3ODMsMTcsNSwzNzQsMjc3LDgsMjUsMAoyMDI2LTA2LTAxLFplcHRvLERlbGl2ZXJ5IHRpbWUsNDE4LDMyMSwxNiw4MSw3ODMsMTcsNSwzNzQsMjc3LDgsODMsMAoyMDI2LTA2LTAxLFplcHRvLE9yZGVyIGFjY3VyYWN5LDQxOCwzMjEsMTYsODEsNzgzLDE3LDUsMzc0LDI3Nyw4LDQyLDAKMjAyNi0wNi0wMSxaZXB0byxRdWFsaXR5LDQxOCwzMjEsMTYsODEsNzgzLDE3LDUsMzc0LDI3Nyw4LDc5LDAKMjAyNi0wNi0wMSxaZXB0byxQYXltZW50cyw0MTgsMzIxLDE2LDgxLDc4MywxNyw1LDM3NCwyNzcsOCwyNSwwCjIwMjYtMDYtMDEsWmVwdG8sQXBwIGlzc3Vlcyw0MTgsMzIxLDE2LDgxLDc4MywxNyw1LDM3NCwyNzcsOCwxNCwwCjIwMjYtMDYtMDEsWmVwdG8sQ2FuY2VsbGF0aW9ucyw0MTgsMzIxLDE2LDgxLDc4MywxNyw1LDM3NCwyNzcsOCw0NywwCjIwMjYtMDYtMDgsQmxpbmtpdCxTdXBwb3J0LDMxLDI1LDAsNiw1NSwwLDAsMjksMjMsNywxMywwCjIwMjYtMDYtMDgsQmxpbmtpdCxSZWZ1bmRzICYgcmV0dXJucywzMSwyNSwwLDYsNTUsMCwwLDI5LDIzLDcsMTQsMAoyMDI2LTA2LTA4LEJsaW5raXQsUHJpY2VzICYgZmVlcywzMSwyNSwwLDYsNTUsMCwwLDI5LDIzLDcsNSwwCjIwMjYtMDYtMDgsQmxpbmtpdCxEZWxpdmVyeSB0aW1lLDMxLDI1LDAsNiw1NSwwLDAsMjksMjMsNyw4LDAKMjAyNi0wNi0wOCxCbGlua2l0LE9yZGVyIGFjY3VyYWN5LDMxLDI1LDAsNiw1NSwwLDAsMjksMjMsNywxLDAKMjAyNi0wNi0wOCxCbGlua2l0LFF1YWxpdHksMzEsMjUsMCw2LDU1LDAsMCwyOSwyMyw3LDUsMAoyMDI2LTA2LTA4LEJsaW5raXQsUGF5bWVudHMsMzEsMjUsMCw2LDU1LDAsMCwyOSwyMyw3LDcsMAoyMDI2LTA2LTA4LEJsaW5raXQsQXBwIGlzc3VlcywzMSwyNSwwLDYsNTUsMCwwLDI5LDIzLDcsMywwCjIwMjYtMDYtMDgsQmxpbmtpdCxDYW5jZWxsYXRpb25zLDMxLDI1LDAsNiw1NSwwLDAsMjksMjMsNyw2LDAKMjAyNi0wNi0wOCxaZXB0byxTdXBwb3J0LDM5NywzMDUsOCw4NCw3NDksMTQsMSwzNjEsMjY3LDcsMTE4LDAKMjAyNi0wNi0wOCxaZXB0byxSZWZ1bmRzICYgcmV0dXJucywzOTcsMzA1LDgsODQsNzQ5LDE0LDEsMzYxLDI2Nyw3LDgyLDAKMjAyNi0wNi0wOCxaZXB0byxQcmljZXMgJiBmZWVzLDM5NywzMDUsOCw4NCw3NDksMTQsMSwzNjEsMjY3LDcsMjUsMAoyMDI2LTA2LTA4LFplcHRvLERlbGl2ZXJ5IHRpbWUsMzk3LDMwNSw4LDg0LDc0OSwxNCwxLDM2MSwyNjcsNyw4MywwCjIwMjYtMDYtMDgsWmVwdG8sT3JkZXIgYWNjdXJhY3ksMzk3LDMwNSw4LDg0LDc0OSwxNCwxLDM2MSwyNjcsNyw0MCwwCjIwMjYtMDYtMDgsWmVwdG8sUXVhbGl0eSwzOTcsMzA1LDgsODQsNzQ5LDE0LDEsMzYxLDI2Nyw3LDg3LDAKMjAyNi0wNi0wOCxaZXB0byxQYXltZW50cywzOTcsMzA1LDgsODQsNzQ5LDE0LDEsMzYxLDI2Nyw3LDIxLDAKMjAyNi0wNi0wOCxaZXB0byxBcHAgaXNzdWVzLDM5NywzMDUsOCw4NCw3NDksMTQsMSwzNjEsMjY3LDcsMTYsMAoyMDI2LTA2LTA4LFplcHRvLENhbmNlbGxhdGlvbnMsMzk3LDMwNSw4LDg0LDc0OSwxNCwxLDM2MSwyNjcsNyw0MiwwCjIwMjYtMDYtMTUsQmxpbmtpdCxTdXBwb3J0LDM2LDI4LDIsNiw2NywxLDAsMzIsMjYsNiwxMCwwCjIwMjYtMDYtMTUsQmxpbmtpdCxSZWZ1bmRzICYgcmV0dXJucywzNiwyOCwyLDYsNjcsMSwwLDMyLDI2LDYsOCwwCjIwMjYtMDYtMTUs\", \"QmxpbmtpdCxQcmljZXMgJiBmZWVzLDM2LDI4LDIsNiw2NywxLDAsMzIsMjYsNiwxMCwwCjIwMjYtMDYtMTUsQmxpbmtpdCxEZWxpdmVyeSB0aW1lLDM2LDI4LDIsNiw2NywxLDAsMzIsMjYsNiw2LDAKMjAyNi0wNi0xNSxCbGlua2l0LE9yZGVyIGFjY3VyYWN5LDM2LDI4LDIsNiw2NywxLDAsMzIsMjYsNiw1LDAKMjAyNi0wNi0xNSxCbGlua2l0LFF1YWxpdHksMzYsMjgsMiw2LDY3LDEsMCwzMiwyNiw2LDEwLDAKMjAyNi0wNi0xNSxCbGlua2l0LFBheW1lbnRzLDM2LDI4LDIsNiw2NywxLDAsMzIsMjYsNiw2LDAKMjAyNi0wNi0xNSxCbGlua2l0LEFwcCBpc3N1ZXMsMzYsMjgsMiw2LDY3LDEsMCwzMiwyNiw2LDAsMAoyMDI2LTA2LTE1LEJsaW5raXQsQ2FuY2VsbGF0aW9ucywzNiwyOCwyLDYsNjcsMSwwLDMyLDI2LDYsNiwwCjIwMjYtMDYtMTUsWmVwdG8sU3VwcG9ydCwzNTcsMjg0LDEwLDYzLDY0MCwxNiw0LDMyOSwyNTUsNiwxMjAsMAoyMDI2LTA2LTE1LFplcHRvLFJlZnVuZHMgJiByZXR1cm5zLDM1NywyODQsMTAsNjMsNjQwLDE2LDQsMzI5LDI1NSw2LDg5LDAKMjAyNi0wNi0xNSxaZXB0byxQcmljZXMgJiBmZWVzLDM1NywyODQsMTAsNjMsNjQwLDE2LDQsMzI5LDI1NSw2LDE4LDAKMjAyNi0wNi0xNSxaZXB0byxEZWxpdmVyeSB0aW1lLDM1NywyODQsMTAsNjMsNjQwLDE2LDQsMzI5LDI1NSw2LDY2LDAKMjAyNi0wNi0xNSxaZXB0byxPcmRlciBhY2N1cmFjeSwzNTcsMjg0LDEwLDYzLDY0MCwxNiw0LDMyOSwyNTUsNiwzMCwwCjIwMjYtMDYtMTUsWmVwdG8sUXVhbGl0eSwzNTcsMjg0LDEwLDYzLDY0MCwxNiw0LDMyOSwyNTUsNiw4OSwwCjIwMjYtMDYtMTUsWmVwdG8sUGF5bWVudHMsMzU3LDI4NCwxMCw2Myw2NDAsMTYsNCwzMjksMjU1LDYsMjIsMAoyMDI2LTA2LTE1LFplcHRvLEFwcCBpc3N1ZXMsMzU3LDI4NCwxMCw2Myw2NDAsMTYsNCwzMjksMjU1LDYsMTMsMAoyMDI2LTA2LTE1LFplcHRvLENhbmNlbGxhdGlvbnMsMzU3LDI4NCwxMCw2Myw2NDAsMTYsNCwzMjksMjU1LDYsMjIsMAoyMDI2LTA2LTIyLEJsaW5raXQsU3VwcG9ydCwyNiwyMSwwLDUsNDksMCwwLDI0LDIwLDUsMTAsMAoyMDI2LTA2LTIyLEJsaW5raXQsUmVmdW5kcyAmIHJldHVybnMsMjYsMjEsMCw1LDQ5LDAsMCwyNCwyMCw1LDksMAoyMDI2LTA2LTIyLEJsaW5raXQsUHJpY2VzICYgZmVlcywyNiwyMSwwLDUsNDksMCwwLDI0LDIwLDUsMywwCjIwMjYtMDYtMjIsQmxpbmtpdCxEZWxpdmVyeSB0aW1lLDI2LDIxLDAsNSw0OSwwLDAsMjQsMjAsNSw1LDAKMjAyNi0wNi0yMixCbGlua2l0LE9yZGVyIGFjY3VyYWN5LDI2LDIxLDAsNSw0OSwwLDAsMjQsMjAsNSw1LDAKMjAyNi0wNi0yMixCbGlua2l0LFF1YWxpdHksMjYsMjEsMCw1LDQ5LDAsMCwyNCwyMCw1LDcsMAoyMDI2LTA2LTIyLEJsaW5raXQsUGF5bWVudHMsMjYsMjEsMCw1LDQ5LDAsMCwyNCwyMCw1LDIsMAoyMDI2LTA2LTIyLEJsaW5raXQsQXBwIGlzc3VlcywyNiwyMSwwLDUsNDksMCwwLDI0LDIwLDUsMywwCjIwMjYtMDYtMjIsQmxpbmtpdCxDYW5jZWxsYXRpb25zLDI2LDIxLDAsNSw0OSwwLDAsMjQsMjAsNSwwLDAKMjAyNi0wNi0yMixaZXB0byxTdXBwb3J0LDM5OSwzMTUsMTEsNzMsNzE0LDE4LDYsMzYyLDI4Miw1LDE0OCwxCjIwMjYtMDYtMjIsWmVwdG8sUmVmdW5kcyAmIHJldHVybnMsMzk5LDMxNSwxMSw3Myw3MTQsMTgsNiwzNjIsMjgyLDUsODksMAoyMDI2LTA2LTIyLFplcHRvLFByaWNlcyAmIGZlZXMsMzk5LDMxNSwxMSw3Myw3MTQsMTgsNiwzNjIsMjgyLDUsNDIsMQoyMDI2LTA2LTIyLFplcHRvLERlbGl2ZXJ5IHRpbWUsMzk5LDMxNSwxMSw3Myw3MTQsMTgsNiwzNjIsMjgyLDUsNzksMAoyMDI2LTA2LTIyLFplcHRvLE9yZGVyIGFjY3VyYWN5LDM5OSwzMTUsMTEsNzMsNzE0LDE4LDYsMzYyLDI4Miw1LDQwLDAKMjAyNi0wNi0yMixaZXB0byxRdWFsaXR5LDM5OSwzMTUsMTEsNzMsNzE0LDE4LDYsMzYyLDI4Miw1LDg5LDAKMjAyNi0wNi0yMixaZXB0byxQYXltZW50cywzOTksMzE1LDExLDczLDcxNCwxOCw2LDM2MiwyODIsNSwyOCwwCjIwMjYtMDYtMjIsWmVwdG8sQXBwIGlzc3VlcywzOTksMzE1LDExLDczLDcxNCwxOCw2LDM2MiwyODIsNSwxNywwCjIwMjYtMDYtMjIsWmVwdG8sQ2FuY2VsbGF0aW9ucywzOTksMzE1LDExLDczLDcxNCwxOCw2LDM2MiwyODIsNSwzNiwwCjIwMjYtMDYtMjksQmxpbmtpdCxTdXBwb3J0LDQzLDI4LDMsMTIsOTcsMCwwLDM3LDI2LDQsMTgsMQoyMDI2LTA2LTI5LEJsaW5raXQsUmVmdW5kcyAmIHJldHVybnMsNDMsMjgsMywxMiw5NywwLDAsMzcsMjYsNCwxNCwwCjIwMjYtMDYtMjksQmxpbmtpdCxQcmljZXMgJiBmZWVzLDQzLDI4LDMsMTIsOTcsMCwwLDM3LDI2LDQsNSwwCjIwMjYtMDYtMjksQmxpbmtpdCxEZWxpdmVyeSB0aW1lLDQzLDI4LDMsMTIsOTcsMCwwLDM3LDI2LDQsMiwwCjIwMjYtMDYtMjksQmxpbmtpdCxPcmRlciBhY2N1cmFjeSw0MywyOCwzLDEyLDk3LDAsMCwzNywyNiw0LDQsMAoyMDI2LTA2LTI5LEJsaW5raXQsUXVhbGl0eSw0MywyOCwzLDEyLDk3LDAsMCwzNywyNiw0LDEzLDAKMjAyNi0wNi0yOSxCbGlua2l0LFBheW1lbnRzLDQzLDI4LDMsMTIsOTcsMCwwLDM3LDI2LDQsNiwwCjIwMjYtMDYtMjksQmxpbmtpdCxBcHAgaXNzdWVzLDQzLDI4LDMsMTIsOTcsMCwwLDM3LDI2LDQsNywxCjIwMjYtMDYtMjksQmxpbmtpdCxDYW5jZWxsYXRpb25zLDQzLDI4LDMsMTIsOTcsMCwwLDM3LDI2LDQsNiwwCjIwMjYtMDYtMjksWmVwdG8sU3VwcG9ydCwzNzgsMzA3LDEwLDYxLDY0MSwxMyw0LDM0MCwyNzksNCwxNDQsMQoyMDI2LTA2LTI5LFplcHRvLFJlZnVuZHMgJiByZXR1cm5zLDM3OCwzMDcsMTAsNjEsNjQxLDEzLDQsMzQwLDI3OSw0LDk0LDAKMjAyNi0wNi0yOSxaZXB0byxQcmljZXMgJiBmZWVzLDM3OCwzMDcsMTAsNjEsNjQxLDEzLDQsMzQwLDI3OSw0LDQwLDAKMjAyNi0wNi0yOSxaZXB0byxEZWxpdmVyeSB0aW1lLDM3OCwzMDcsMTAsNjEsNjQxLDEzLDQsMzQwLDI3OSw0LDYyLDAKMjAyNi0wNi0yOSxaZXB0byxPcmRlciBhY2N1cmFjeSwzNzgsMzA3LDEwLDYxLDY0MSwxMyw0LDM0MCwyNzksNCw0MywwCjIwMjYtMDYtMjksWmVwdG8sUXVhbGl0eSwzNzgsMzA3LDEwLDYxLDY0MSwxMyw0LDM0MCwyNzksNCwxMDQsMQoyMDI2LTA2LTI5LFplcHRvLFBheW1lbnRzLDM3OCwzMDcsMTAsNjEsNjQxLDEzLDQsMzQwLDI3OSw0LDIzLDAKMjAyNi0wNi0yOSxaZXB0byxBcHAgaXNzdWVzLDM3OCwzMDcsMTAsNjEsNjQxLDEzLDQsMzQwLDI3OSw0LDEzLDAKMjAyNi0wNi0yOSxaZXB0byxDYW5jZWxsYXRpb25zLDM3OCwzMDcsMTAsNjEsNjQxLDEzLDQsMzQwLDI3OSw0LDI2LDAKMjAyNi0wNy0wNixCbGlua2l0LFN1cHBvcnQsNjIsNDgsMSwxMywxMTgsMSwwLDU2LDQ2LDMsMjYsMAoyMDI2LTA3LTA2LEJsaW5raXQsUmVmdW5kcyAmIHJldHVybnMsNjIsNDgsMSwxMywxMTgsMSwwLDU2LDQ2LDMsMzEsMQoyMDI2LTA3LTA2LEJsaW5raXQsUHJpY2VzICYgZmVlcyw2Miw0OCwxLDEzLDExOCwxLDAsNTYsNDYsMywxNSwwCjIwMjYtMDctMDYsQmxpbmtpdCxEZWxpdmVyeSB0aW1lLDYyLDQ4LDEsMTMsMTE4LDEsMCw1Niw0NiwzLDExLDAKMjAyNi0wNy0wNixCbGlua2l0LE9yZGVyIGFjY3VyYWN5LDYyLDQ4LDEsMTMsMTE4LDEsMCw1Niw0NiwzLDExLDAKMjAyNi0wNy0wNixCbGlua2l0LFF1YWxpdHksNjIsNDgsMSwxMywxMTgsMSwwLDU2LDQ2LDMsOCwwCjIwMjYtMDctMDYsQmxpbmtpdCxQYXltZW50cyw2Miw0OCwxLDEzLDExOCwxLDAsNTYsNDYsMyw0LDAKMjAyNi0wNy0wNixCbGlua2l0LEFwcCBpc3N1ZXMsNjIsNDgsMSwxMywxMTgsMSwwLDU2LDQ2LDMsMiwwCjIwMjYtMDctMDYsQmxpbmtpdCxDYW5jZWxsYXRpb25zLDYyLDQ4LDEsMTMsMTE4LDEsMCw1Niw0NiwzLDUsMAoyMDI2LTA3LTA2LFplcHRvLFN1cHBvcnQsNDQ5LDM0OSw5LDkxLDg0MSwxOSw3LDQwNSwyOTgsMywxNzEsMQoyMDI2LTA3LTA2LFplcHRvLFJlZnVuZHMgJiByZXR1cm5zLDQ0OSwzNDksOSw5MSw4NDEsMTksNyw0MDUsMjk4LDMsMTE0LDAKMjAyNi0wNy0wNixaZXB0byxQcmljZXMgJiBmZWVzLDQ0OSwzNDksOSw5MSw4NDEsMTksNyw0MDUsMjk4LDMsMzAsMAoyMDI2LTA3LTA2LFplcHRvLERlbGl2ZXJ5IHRpbWUsNDQ5LDM0OSw5LDkxLDg0MSwxOSw3LDQwNSwyOTgsMyw2MiwwCjIwMjYtMDctMDYsWmVwdG8sT3JkZXIgYWNjdXJhY3ksNDQ5LDM0OSw5LDkxLDg0MSwxOSw3LDQwNSwyOTgsMyw0NiwwCjIwMjYtMDctMDYsWmVwdG8sUXVhbGl0eSw0NDksMzQ5LDksOTEsODQxLDE5LDcsNDA1LDI5OCwzLDEwNiwwCjIwMjYtMDctMDYsWmVwdG8sUGF5bWVudHMsNDQ5LDM0OSw5LDkxLDg0MSwxOSw3LDQwNSwyOTgsMywyNywwCjIwMjYtMDctMDYsWmVwdG8sQXBwIGlzc3Vlcyw0NDksMzQ5LDksOTEsODQxLDE5LDcsNDA1LDI5OCwzLDE1LDAKMjAyNi0wNy0wNixaZXB0byxDYW5jZWxsYXRpb25zLDQ0OSwzNDksOSw5MSw4NDEsMTksNyw0MDUsMjk4LDMsMzIsMAoyMDI2LTA3LTEzLEJsaW5raXQsU3VwcG9ydCw4MCw1MCwyLDI4LDE5MiwyLDAsNzMsNDMsMiwyMCwwCjIwMjYtMDctMTMsQmxpbmtpdCxSZWZ1bmRzICYgcmV0dXJucyw4MCw1MCwyLDI4LDE5MiwyLDAsNzMsNDMsMiwyNSwwCjIwMjYtMDctMTMsQmxpbmtpdCxQcmljZXMgJiBmZWVzLDgwLDUwLDIsMjgsMTkyLDIsMCw3Myw0MywyLDExLDAKMjAyNi0wNy0xMyxCbGlua2l0LERlbGl2ZXJ5IHRpbWUsODAsNTAsMiwyOCwxOTIsMiwwLDczLDQzLDIsNywwCjIwMjYtMDctMTMsQmxpbmtpdCxPcmRlciBhY2N1cmFjeSw4MCw1MCwyLDI4LDE5MiwyLDAsNzMsNDMsMiw3LDAKMjAyNi0wNy0xMyxCbGlua2l0LFF1YWxpdHksODAsNTAsMiwyOCwxOTIsMiwwLDczLDQzLDIsNiwwCjIwMjYtMDctMTMsQmxpbmtpdCxQYXltZW50cyw4MCw1MCwyLDI4LDE5MiwyLDAsNzMsNDMsMiwxMSwwCjIwMjYtMDctMTMsQmxpbmtpdCxBcHAgaXNzdWVzLDgwLDUwLDIsMjgsMTkyLDIsMCw3Myw0MywyLDIsMAoyMDI2LTA3LTEzLEJsaW5raXQsQ2FuY2VsbGF0aW9ucyw4MCw1MCwyLDI4LDE5MiwyLDAsNzMsNDMsMiwxMSwwCjIwMjYtMDctMTMsWmVwdG8sU3VwcG9ydCw0NjksMzYwLDEzLDk2LDg3NywxOCw1LDQyNCwzMDUsMiwxNDYsMAoyMDI2LTA3LTEzLFplcHRvLFJlZnVuZHMgJiByZXR1cm5zLDQ2OSwzNjAsMTMsOTYsODc3LDE4LDUsNDI0LDMwNSwyLDEwOSwwCjIwMjYtMDctMTMsWmVwdG8sUHJpY2VzICYgZmVlcyw0NjksMzYwLDEzLDk2LDg3NywxOCw1LDQyNCwzMDUsMiwzMiwwCjIwMjYtMDctMTMsWmVwdG8sRGVsaXZlcnkgdGltZSw0NjksMzYwLDEzLDk2LDg3NywxOCw1LDQyNCwzMDUsMiw1NSwwCjIwMjYtMDctMTMsWmVwdG8sT3JkZXIgYWNjdXJhY3ksNDY5LDM2MCwxMyw5Niw4NzcsMTgsNSw0MjQsMzA1LDIsMzgsMAoyMDI2LTA3LTEzLFplcHRvLFF1YWxpdHksNDY5LDM2MCwxMyw5Niw4NzcsMTgsNSw0MjQsMzA1LDIsMTExLDAKMjAyNi0wNy0xMyxaZXB0byxQYXltZW50cyw0NjksMzYwLDEzLDk2LDg3NywxOCw1LDQyNCwzMDUsMiwyNywwCjIwMjYtMDctMTMsWmVwdG8sQXBwIGlzc3Vlcyw0NjksMzYwLDEzLDk2LDg3NywxOCw1LDQyNCwzMDUsMiwyMCwwCjIwMjYtMDctMTMsWmVwdG8sQ2FuY2VsbGF0aW9ucyw0NjksMzYwLDEzLDk2LDg3NywxOCw1LDQyNCwzMDUsMiwzNCwwCjIwMjYtMDctMjAsQmxpbmtpdCxTdXBwb3J0LDY1LDQ2LDEsMTgsMTM3LDAsMCw2Miw0MiwxLDIwLDAKMjAyNi0wNy0yMCxCbGlua2l0LFJlZnVuZHMgJiByZXR1cm5zLDY1LDQ2LDEsMTgsMTM3LDAsMCw2Miw0MiwxLDE3LDAKMjAyNi0wNy0yMCxCbGlua2l0LFByaWNlcyAmIGZlZXMsNjUsNDYsMSwxOCwxMzcsMCwwLDYyLDQyLDEsOSwwCjIwMjYtMDctMjAsQmxpbmtpdCxEZWxpdmVyeSB0aW1lLDY1LDQ2LDEsMTgsMTM3LDAsMCw2Miw0MiwxLDgsMAoyMDI2LTA3LTIwLEJsaW5raXQsT3JkZXIgYWNjdXJhY3ksNjUsNDYsMSwxOCwxMzcsMCwwLDYyLDQyLDEsNSwwCjIwMjYt\", \"MDctMjAsQmxpbmtpdCxRdWFsaXR5LDY1LDQ2LDEsMTgsMTM3LDAsMCw2Miw0MiwxLDEwLDAKMjAyNi0wNy0yMCxCbGlua2l0LFBheW1lbnRzLDY1LDQ2LDEsMTgsMTM3LDAsMCw2Miw0MiwxLDksMAoyMDI2LTA3LTIwLEJsaW5raXQsQXBwIGlzc3Vlcyw2NSw0NiwxLDE4LDEzNywwLDAsNjIsNDIsMSw1LDAKMjAyNi0wNy0yMCxCbGlua2l0LENhbmNlbGxhdGlvbnMsNjUsNDYsMSwxOCwxMzcsMCwwLDYyLDQyLDEsMywwCjIwMjYtMDctMjAsWmVwdG8sU3VwcG9ydCwzNDYsMjcxLDgsNjcsNjM2LDE0LDUsMzIxLDIzNywxLDEyNSwwCjIwMjYtMDctMjAsWmVwdG8sUmVmdW5kcyAmIHJldHVybnMsMzQ2LDI3MSw4LDY3LDYzNiwxNCw1LDMyMSwyMzcsMSw4NywwCjIwMjYtMDctMjAsWmVwdG8sUHJpY2VzICYgZmVlcywzNDYsMjcxLDgsNjcsNjM2LDE0LDUsMzIxLDIzNywxLDI3LDAKMjAyNi0wNy0yMCxaZXB0byxEZWxpdmVyeSB0aW1lLDM0NiwyNzEsOCw2Nyw2MzYsMTQsNSwzMjEsMjM3LDEsNDMsMAoyMDI2LTA3LTIwLFplcHRvLE9yZGVyIGFjY3VyYWN5LDM0NiwyNzEsOCw2Nyw2MzYsMTQsNSwzMjEsMjM3LDEsNDQsMAoyMDI2LTA3LTIwLFplcHRvLFF1YWxpdHksMzQ2LDI3MSw4LDY3LDYzNiwxNCw1LDMyMSwyMzcsMSw4NCwwCjIwMjYtMDctMjAsWmVwdG8sUGF5bWVudHMsMzQ2LDI3MSw4LDY3LDYzNiwxNCw1LDMyMSwyMzcsMSwxNywwCjIwMjYtMDctMjAsWmVwdG8sQXBwIGlzc3VlcywzNDYsMjcxLDgsNjcsNjM2LDE0LDUsMzIxLDIzNywxLDksMAoyMDI2LTA3LTIwLFplcHRvLENhbmNlbGxhdGlvbnMsMzQ2LDI3MSw4LDY3LDYzNiwxNCw1LDMyMSwyMzcsMSwyMiwwCg==\"}),",
+                "    Raw = Binary.FromText(Encoded, BinaryEncoding.Base64),",
+                "    Source = Csv.Document(Raw, [Delimiter=\",\", Encoding=65001, QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source, [PromoteAllScalars=true]),",
+                "    Typed = Table.TransformColumnTypes(Headers, {{\"Week\", type text}, {\"Brand\", type text}, {\"Topic\", type text}, {\"ReviewsN\", Int64.Type}, {\"LowN\", Int64.Type}, {\"MixedN\", Int64.Type}, {\"HighN\", Int64.Type}, {\"StarsN\", Int64.Type}, {\"RivalN\", Int64.Type}, {\"PreferenceN\", Int64.Type}, {\"MatchedN\", Int64.Type}, {\"TaggedN\", Int64.Type}, {\"Age\", Int64.Type}, {\"Hits\", Int64.Type}, {\"AlertN\", Int64.Type}}, \"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Review count",
+            "expression": "DIVIDE(SUM(Feedback[ReviewsN]), DISTINCTCOUNT(Feedback[Topic]))",
+            "formatString": "#,0",
+            "lineageTag": "addfb2e6-e54f-5625-9915-ef7cd1d0f32f"
+          },
+          {
+            "name": "Low ratings",
+            "expression": "DIVIDE(SUM(Feedback[LowN]), DISTINCTCOUNT(Feedback[Topic]))",
+            "formatString": "#,0",
+            "lineageTag": "0e9e3bc9-8462-5bf4-b86b-5d89cb02d319"
+          },
+          {
+            "name": "Low share",
+            "expression": "DIVIDE(SUM(Feedback[LowN]), SUM(Feedback[ReviewsN]))",
+            "formatString": "0.0%",
+            "lineageTag": "bfe78b49-0217-5fe2-87e0-00005b3b996e"
+          },
+          {
+            "name": "High share",
+            "expression": "DIVIDE(SUM(Feedback[HighN]), SUM(Feedback[ReviewsN]))",
+            "formatString": "0.0%",
+            "lineageTag": "3033605a-ec3f-5db4-872e-074e58f0111e"
+          },
+          {
+            "name": "Avg stars",
+            "expression": "DIVIDE(SUM(Feedback[StarsN]), SUM(Feedback[ReviewsN]))",
+            "formatString": "0.00",
+            "lineageTag": "3c8e0d59-3938-5a12-82ab-9bd57fdf6e3d"
+          },
+          {
+            "name": "Rival mentions",
+            "expression": "DIVIDE(SUM(Feedback[RivalN]), DISTINCTCOUNT(Feedback[Topic]))",
+            "formatString": "#,0",
+            "lineageTag": "09ea0bb9-b397-5d05-84cb-963209e8230c"
+          },
+          {
+            "name": "Preference cues",
+            "expression": "DIVIDE(SUM(Feedback[PreferenceN]), DISTINCTCOUNT(Feedback[Topic]))",
+            "formatString": "#,0",
+            "lineageTag": "137cca09-24c0-5b28-aea2-0968a8d90c5d"
+          },
+          {
+            "name": "Tag coverage",
+            "expression": "DIVIDE(SUM(Feedback[TaggedN]), SUM(Feedback[LowN]))",
+            "formatString": "0.0%",
+            "lineageTag": "b8cba5a8-4582-55ea-8ab5-ac30dbd2450b"
+          },
+          {
+            "name": "Accuracy",
+            "expression": "DIVIDE(SUM(Feedback[MatchedN]), SUM(Feedback[ReviewsN]))",
+            "formatString": "0.0%",
+            "lineageTag": "9408714f-31d4-536b-8780-190b8d98a727"
+          },
+          {
+            "name": "Mentions",
+            "expression": "SUM(Feedback[Hits])",
+            "formatString": "#,0",
+            "lineageTag": "f5c0684a-507e-58fb-8017-97e61ff45f42"
+          },
+          {
+            "name": "Topic share",
+            "expression": "IF(HASONEVALUE(Feedback[Topic]), DIVIDE([Mentions], [Low ratings]))",
+            "formatString": "0.0%",
+            "lineageTag": "ec51476d-9977-5a69-ae88-388adfe0a4ba"
+          },
+          {
+            "name": "Potential spikes",
+            "expression": "SUM(Feedback[AlertN])",
+            "formatString": "#,0",
+            "lineageTag": "2080ab67-76cc-542c-9473-f43fbff5a443"
+          },
+          {
+            "name": "Blinkit share",
+            "expression": "CALCULATE([Topic share], Feedback[Brand] = \"Blinkit\")",
+            "formatString": "0.0%",
+            "lineageTag": "bff0889a-66e8-5c09-9780-67d0e14d8b20"
+          },
+          {
+            "name": "Zepto share",
+            "expression": "CALCULATE([Topic share], Feedback[Brand] = \"Zepto\")",
+            "formatString": "0.0%",
+            "lineageTag": "2864be5c-c9ed-553a-b8bc-9138f2a517ee"
+          },
+          {
+            "name": "Gap in pp",
+            "expression": "100 * ([Blinkit share] - [Zepto share])",
+            "formatString": "+0.0;-0.0;0.0",
+            "lineageTag": "fdece069-7c86-59a4-8c9f-01f1aeb457dc"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"Feedback\"]"
+      }
+    ]
+  }
+}
