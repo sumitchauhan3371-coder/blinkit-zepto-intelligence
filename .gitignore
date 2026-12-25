@@ -8,3 +8,4 @@ data/raw/
 .DS_Store
 .streamlit/secrets.toml
 .pytest_cache/
+/preview.png

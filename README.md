@@ -33,6 +33,10 @@ python verify.py
 python -m unittest discover -s tests -v
 ```
 
+### Browser test
+
+Every GitHub Actions run starts the Streamlit app on localhost and checks that Chrome renders a chart at desktop and phone widths. It downloads the default CSV, checks the number of rows and saves a desktop preview as a workflow artifact. To run this check locally with Chrome installed, run `python -m pip install playwright==1.56.0` and then `python tests/browser_check.py` with port 8501 free.
+
 ## Open the desktop reports
 
 Use [Power BI](bi/PowerBI/BasketWatch.pbip) or [Tableau](bi/Tableau/BasketWatch.twbx) after extracting the project. See the [desktop instructions](bi/README.md).
