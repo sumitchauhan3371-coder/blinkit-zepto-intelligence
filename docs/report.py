@@ -1,11 +1,14 @@
-"""Generate the GitHub figure from complaint shares in the SQLite export."""
-import csv
+"""Generate the GitHub figure from complaint shares in the SQLite view."""
+import sqlite3
+from contextlib import closing
+from src.dataset import DATABASE
 from html import escape
 from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
-with (root/"outputs/topic_gap.csv").open(encoding="utf-8") as stream:
-    rows = sorted(csv.DictReader(stream), key=lambda r: abs(float(r["blinkit_minus_zepto_pp"])), reverse=True)
+with closing(sqlite3.connect(DATABASE, uri=True)) as db:
+    db.row_factory = sqlite3.Row
+    rows = db.execute("SELECT * FROM topic_gap").fetchall()
 svg = ['''<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="425" viewBox="0 0 1100 425">
 <title>Five largest differences in low-rated review topics</title>
 <rect width="1100" height="425" fill="#191933" rx="16"/>

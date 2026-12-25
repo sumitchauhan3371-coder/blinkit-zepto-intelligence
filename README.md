@@ -28,6 +28,10 @@ py -3.12 -m venv .venv
 
 For macOS or Linux, use `python3.12 -m venv .venv` and replace `.venv\Scripts\python` with `.venv/bin/python`. Once installed, the app reads the bundled snapshot locally. No account, API key or data download is needed to explore it. Stop the server with Ctrl+C.
 
+## Export the data
+
+Run `python -m src.dataset` from the project folder to export four tables covering brand summaries, topic gaps, weekly trends and flagged signals. The command works offline and replaces matching CSV files in `exports/`. On Windows, use `.venv\Scripts\python -m src.dataset`.
+
 ## Verify the results
 
 Run in the same environment. On Windows, substitute `.venv\Scripts\python` for `python` below.
@@ -39,7 +43,7 @@ python -m unittest discover -s tests -v
 
 ### Browser test
 
-Every GitHub Actions run starts the Streamlit app on localhost and checks that Chrome renders a chart at desktop and phone widths. It downloads the default CSV, checks the number of rows and saves a desktop preview as a workflow artifact. To run this check locally with Chrome installed, run `python -m pip install playwright==1.56.0` and then `python tests/browser_check.py` with port 8501 free.
+GitHub Actions checks the chart at desktop and phone widths and verifies the downloaded CSV row count. To repeat the check with Chrome installed, run `python -m pip install playwright==1.56.0` and then `python tests/browser_check.py` with port 8501 free.
 
 ## Open the desktop reports
 
@@ -70,7 +74,7 @@ These are proposed experiments. Both sources are public snapshots with selection
 - **Python and NLP.** A TF–IDF logistic regression model maps text to three rating bands. On the later reviews, accuracy was 91.1% versus a 79.4% majority baseline. Macro F1 was 0.648 versus 0.295. The model recognised only 20 of 118 three-star reviews. Ratings serve as imperfect sentiment labels.
 - **Topics.** Nine linear support vector classifiers learn from keyword matches. The lab displays model suggestions alongside the explicit rule matches used for reproducible reporting. Their agreement is measured separately. No human-labelled topic accuracy is claimed.
 - **Forecasts.** Seven rolling holdout weeks across two brands and nine topics yield 126 checks. The four-week average missed by 5.40 percentage points, the recency-weighted forecast by 5.41 and repeating the last week by 6.83. Eight possible spikes passed the initial screen. None survived adjustment for multiple testing.
-- **SQL.** Open [the SQLite database](outputs/basketwatch.sqlite) with a SQLite viewer and query `brand_summary`, `topic_share`, `weekly_changes` or `topic_gap`. The [view definitions](sql/analysis.sql) show the denominators and calculations. The [weekly CSV](outputs/weekly.csv) and [signals CSV](outputs/signals.csv) work in spreadsheet tools.
+- **SQL.** Open [the SQLite database](data/basketwatch.sqlite) with a SQLite viewer and query `brand_summary`, `topic_share`, `weekly_changes` or `topic_gap`. The [view definitions](sql/analysis.sql) show the denominators and calculations. Weekly totals and alert checks can also be exported as CSV files.
 - **BI.** Both formats embed the same verified 198 aggregate rows. Power BI includes two pages and 15 DAX measures. Tableau includes two dashboards and 14 worksheets.
 
 ## Rebuild from the original snapshots
@@ -79,11 +83,11 @@ The following commands download the two pinned review exports, check their hashe
 
 ```bash
 python -m pip install -r requirements-train.txt
-python build.py
-python docs/report.py
+python -m src.build
+python -m docs.report
 python verify.py --full
 ```
 
-Full verification compares the Python scorer against all 5,123 evaluation predictions and checks rule matches and topic F1. Use `python build.py --render-only` to regenerate just the BI reports or `--analysis-only` to skip them.
+Full verification compares the Python scorer against all 5,123 evaluation predictions and checks rule matches and topic F1. Use `python -m src.build --render-only` to regenerate just the BI reports or `--analysis-only` to skip them.
 
 This independent portfolio study is unaffiliated with either company.

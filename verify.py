@@ -1,14 +1,13 @@
 """Verify the packaged snapshot offline. Full mode also needs the original snapshots."""
-import csv
-import json
+from src.dataset import load
 from pathlib import Path
 import sqlite3
 import subprocess
 import sys
 
 ROOT=Path(__file__).resolve().parent
-out=ROOT/'outputs'
-data=json.loads((out/'dashboard.json').read_text(encoding='utf8'))
+out=ROOT/'data'
+data=load()
 db=sqlite3.connect((out/'basketwatch.sqlite').as_uri()+'?mode=ro',uri=True)
 assert db.execute('pragma integrity_check').fetchone()[0]=='ok'
 assert db.execute('select count(*) from reviews').fetchone()[0]==data['clean']==12897
@@ -36,15 +35,14 @@ assert sum(r['flag'] for r in data['signals'])==8
 assert len(data['signals'])==144
 assert db.execute('select count(*) from weekly_changes').fetchone()[0]==198
 print('SQL, confusion matrices, 126 backtests, 18 forecasts passed.')
-subprocess.run([sys.executable,'bi/verify_bi.py'],cwd=ROOT,check=True)
+subprocess.run([sys.executable,'-m','bi.verify_bi'],cwd=ROOT,check=True)
 if '--full' in sys.argv:
-    sys.path.insert(0,str(ROOT/'src'))
-    from prepare import TOPICS, load_data
+    from src.prepare import TOPICS, load_data
     raw=Path(sys.argv[sys.argv.index('--full')+1]) if sys.argv.index('--full')+1<len(sys.argv) else ROOT/'data/raw'
     d=load_data(raw)
     predictions=dict(db.execute("select id,pred from reviews where role='Compare'"))
     samples=[[d.at[i,'text'],pred,[k for k in TOPICS if d.at[i,k]]] for i,pred in predictions.items()]
-    from reviews import classify, load_model
+    from src.reviews import classify, load_model
     model=load_model()
     perf={k:[0,0,0] for k in TOPICS}
     for text,label,matched in samples:

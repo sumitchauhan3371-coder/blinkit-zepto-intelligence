@@ -7,7 +7,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.svm import LinearSVC
 from sklearn.metrics import confusion_matrix, f1_score, accuracy_score, classification_report
-from prepare import ROOT, TOPICS, tokenize
+from src.prepare import ROOT, TOPICS, tokenize
 
 def dump(file,data):
     file.write_text(json.dumps(data,separators=(',',':'),ensure_ascii=False,allow_nan=False)+'\n',encoding='utf8')
@@ -40,7 +40,7 @@ def classify(d):
                          'w':{str(i):float(svm.coef_[0,i]) for i in np.flatnonzero(svm.coef_[0])}})
     model['topics']=learners
     model['agreement']=agreement
-    dump(ROOT/'outputs/model.json',model)
+    dump(ROOT/'data/model.json',model)
     def result(mask):
         y=d.label[mask]
         p=d.pred[mask]

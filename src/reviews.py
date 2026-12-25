@@ -3,21 +3,20 @@ from collections import Counter
 from contextlib import closing
 import json
 import math
-from pathlib import Path
 import sqlite3
 
 import pandas as pd
 
-from src.prepare import RULES, TOPICS, compiled, normalize, tokenize
+from src.prepare import TOPICS, compiled, normalize, tokenize
 
-ROOT = Path(__file__).resolve().parent
-OUT = ROOT / "outputs"
+from src.dataset import DATA, DATABASE
+
 BRANDS = ["Blinkit", "Zepto"]
 BANDS = ["1–2 stars", "3 stars", "4–5 stars"]
 
 
 def load_model():
-    model = json.loads((OUT / "model.json").read_text(encoding="utf8"))
+    model = json.loads((DATA / "model.json").read_text(encoding="utf8"))
     model["index"] = {word: str(i) for i, word in enumerate(model["words"])}
     return model
 
@@ -75,7 +74,7 @@ def co_mentions(topic, start):
         WHERE r.role='Compare' AND r.low=1 AND r.week>=? AND a.topic=? AND b.topic<>a.topic
         GROUP BY b.topic, r.brand
     """
-    with closing(sqlite3.connect((OUT/"basketwatch.sqlite").as_uri()+"?mode=ro", uri=True)) as conn:
+    with closing(sqlite3.connect(DATABASE, uri=True)) as conn:
         result = pd.read_sql_query(query, conn, params=(str(start), topic))
     counts = result.pivot(index="Topic", columns="Brand", values="N")
     return counts.reindex(index=[t for t in TOPICS if t!=topic], columns=BRANDS).fillna(0).astype(int)

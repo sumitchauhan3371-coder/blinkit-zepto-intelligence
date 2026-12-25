@@ -3,12 +3,13 @@ import csv
 import io
 import json
 from pathlib import Path
+from src.dataset import load
 from .powerbi import make_powerbi
 from .tableau import make_tableau
 
 BI=Path(__file__).resolve().parent
 def build():
-    data=json.loads((BI.parent/'outputs/dashboard.json').read_text(encoding='utf8'))
+    data = load()
     topics=[k[0] for k in json.loads((BI.parent/'src/rules.json').read_text(encoding='utf8'))['topics']]
     types={'Week':'string','Brand':'string','Topic':'string'}
     keys=['Reviews','Low','Mixed','High','Stars','Rival','Preference','Matched','Tagged']

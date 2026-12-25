@@ -1,4 +1,5 @@
 """Cross-check BI packages without installing desktop apps. No DAX or VizQL runtime required."""
+from src.dataset import load
 import base64
 import csv
 import io
@@ -42,7 +43,7 @@ class Verify(unittest.TestCase):
             path=cls.book.find(".//connection[@class='textscan']")
             cls.csv=z.read(path.get('directory')+'/'+path.get('filename'))
         cls.rows=list(csv.DictReader(io.StringIO(cls.csv.decode('utf8'))))
-        cls.db=sqlite3.connect((ROOT.parent/'outputs/basketwatch.sqlite').as_uri()+'?mode=ro',uri=True)
+        cls.db=sqlite3.connect((ROOT.parent/'data/basketwatch.sqlite').as_uri()+'?mode=ro',uri=True)
         cls.db.row_factory=sqlite3.Row
 
     @classmethod
@@ -57,7 +58,7 @@ class Verify(unittest.TestCase):
         self.assertEqual(len(self.rows),198)
         self.assertEqual(len(set((r['Week'],r['Brand'],r['Topic']) for r in self.rows)),198)
         observed={(s['week'],s['brand'],s['topic']):s for s in self.db.execute("SELECT * FROM topic_share")}
-        data=obj(ROOT.parent/'outputs/dashboard.json')
+        data=load()
         web={(s['Week'],s['Brand']):s for s in data['weeks']}
         flags={(r['week'],r['brand'],r['topic']) for r in data['signals'] if r['flag']}
         for r in self.rows:

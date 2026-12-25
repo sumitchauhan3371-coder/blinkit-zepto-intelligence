@@ -1,14 +1,16 @@
 import pandas as pd
 from unittest import TestCase
 
-from reviews import BRANDS, OUT, TOPICS, classify, co_mentions, interval, load_model, window
+from src.dataset import load
+from src.prepare import TOPICS
+from src.reviews import BRANDS, classify, co_mentions, interval, load_model, window
 
 
 class Reviews(TestCase):
     @classmethod
     def setUpClass(cls):
         cls.model=load_model()
-        cls.weekly=pd.read_csv(OUT/"weekly.csv")
+        cls.weekly=pd.DataFrame(load()["weeks"])
 
     def test_every_window(self):
         for n in range(1,12):

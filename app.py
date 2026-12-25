@@ -1,16 +1,17 @@
 """BasketWatch • Review comparison and text scoring with Streamlit."""
-import json
 import pandas as pd
 import streamlit as st
 
-import ui
-from reviews import BANDS, BRANDS, OUT, RULES, TOPICS, classify, co_mentions, interval, load_model, window
+from src import ui
+from src.dataset import load
+from src.prepare import RULES, TOPICS
+from src.reviews import BANDS, BRANDS, classify, co_mentions, interval, load_model, window
 
 COLORS = ["#107661", "#6547B7"]
 PAGES = ["Brand comparison", "Complaint explorer", "Weekly alerts", "Review lab", "Model results"]
 page = ui.start("BasketWatch", "Blinkit and Zepto", PAGES,
                 "11 May to 26 July 2026\n\nTwo Google Play review samples. Topic counts can overlap.", "🛒")
-data = json.loads((OUT/"dashboard.json").read_text(encoding="utf8"))
+data = load()
 weekly = pd.DataFrame(data["weeks"])
 if page in PAGES[:2]:
     n = st.sidebar.slider("Weeks to include", 1, 11, 11, key="weeks")
