@@ -1,8 +1,12 @@
 # BasketWatch · Blinkit vs Zepto
 
+**Python · Streamlit · SQLite**   |   [Run locally](#run-the-dashboard)   |   [Test results](https://github.com/sumitchauhan3371-coder/blinkit-zepto-intelligence/actions/workflows/test.yml)
+
 [Desktop reports](bi/README.md) · [Data sources](data/README.md) · [Technical notes](docs/methods.md)
 
 **What should each team investigate first?** BasketWatch compares complaint themes in two samples of Play Store reviews, flags unusual weeks and lets you try new feedback in a local text classifier.
+
+![Low-rated review topics with the largest share gaps between Blinkit and Zepto](docs/complaints.svg)
 
 ## Explore the sample
 
@@ -76,6 +80,7 @@ The following commands download the two pinned review exports, check their hashe
 ```bash
 python -m pip install -r requirements-train.txt
 python build.py
+python docs/report.py
 python verify.py --full
 ```
 

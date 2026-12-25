@@ -15,7 +15,8 @@ weekly = pd.DataFrame(data["weeks"])
 if page in PAGES[:2]:
     n = st.sidebar.slider("Weeks to include", 1, 11, 11, key="weeks")
     selected, sums, gaps = window(weekly, n)
-    dates = f"{selected.Week.min()} to 2026-07-26 · {n} weeks" if n>1 else "Week of 20 July 2026"
+    start = pd.Timestamp(selected.Week.min()).strftime("%d %B").lstrip("0")
+    dates = f"{start} to 26 July 2026 · {n} weeks" if n>1 else "Week of 20 July 2026"
 
 
 def compare():
@@ -26,7 +27,7 @@ def compare():
     name = gaps.index[0]
     gap = gaps.iloc[0]["Gap (pp)"]
     higher = BRANDS[0] if gap>0 else BRANDS[1]
-    st.info(f"**{name}** has the largest gap. Its share of low ratings is {abs(gap):.1f} percentage points higher for {higher} in this window.")
+    st.info(f"The largest gap is in **{name.lower()}**. Its share of low ratings is {abs(gap):.1f} percentage points higher for {higher}.")
     left, right = st.columns([1.5, 1])
     with left, st.container(border=True):
         metric = st.selectbox("Weekly trend", ["Low rating share","Average stars","Review volume","Rival mention share"])
@@ -36,7 +37,7 @@ def compare():
         ui.lines(chart, "Week", BRANDS, COLORS, pct=metric.endswith("share"), dates=True)
     with right, st.container(border=True):
         st.subheader("Rating mix")
-        for brand, color in zip(BRANDS, COLORS):
+        for brand in BRANDS:
             row = sums.loc[brand]
             st.write(f"**{brand}** · {row.Reviews:,} reviews")
             st.progress(float(row.Low/row.Reviews), text=f"{row.Low/row.Reviews:.1%} rated 1 or 2 stars")
