@@ -35,10 +35,7 @@ for r in data['signals']:
 assert sum(r['flag'] for r in data['signals'])==8
 assert len(data['signals'])==144
 assert db.execute('select count(*) from weekly_changes').fetchone()[0]==198
-page=(ROOT/'index.html').read_text(encoding='utf8')
-for path in ['src/app.js','src/style.css','src/engine.js','src/rules.json','outputs/model.json','outputs/dashboard.json']:
-    assert (ROOT/path).read_text(encoding='utf8') in page,path
-print('SQL, confusion matrices, 126 backtests, 18 forecasts and HTML passed.')
+print('SQL, confusion matrices, 126 backtests, 18 forecasts passed.')
 subprocess.run([sys.executable,'bi/verify_bi.py'],cwd=ROOT,check=True)
 if '--full' in sys.argv:
     sys.path.insert(0,str(ROOT/'src'))
@@ -47,5 +44,17 @@ if '--full' in sys.argv:
     d=load_data(raw)
     predictions=dict(db.execute("select id,pred from reviews where role='Compare'"))
     samples=[[d.at[i,'text'],pred,[k for k in TOPICS if d.at[i,k]]] for i,pred in predictions.items()]
-    subprocess.run(['node','tests/engine.test.js','--full'],cwd=ROOT,input=json.dumps(samples).encode(),check=True)
+    from reviews import classify, load_model
+    model=load_model()
+    perf={k:[0,0,0] for k in TOPICS}
+    for text,label,matched in samples:
+        result=classify(text,model)
+        assert result['guess']==label and result['tags']==matched
+        for key,(tp,fp,fn) in perf.items():
+            expected=key in matched
+            got=key in result['suggestions']
+            perf[key]=[tp+int(got and expected),fp+int(got and not expected),fn+int(expected and not got)]
+    for topic,(tp,fp,fn) in perf.items():
+        assert abs(2*tp/(2*tp+fp+fn)-model['agreement'][topic])<1e-10
+    print('Scorer, topic tags and agreement verified on',len(samples),'records.')
 db.close()

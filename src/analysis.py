@@ -24,7 +24,7 @@ def classify(d):
     d['pred']=predictions
     model={'bias':clf.intercept_.tolist(),'words':{name:[v.idf_[i],*clf.coef_[:,i]]
            for i,name in enumerate(v.get_feature_names_out())}}
-    # Use a compact vocabulary with the same floating-point values in the browser.
+    # Use a compact vocabulary with the same floating-point values during inference.
     # Weak supervision: earlier dictionary hits are training targets. Independent
     # linear classifiers can suggest topics without an exact keyword match.
     # Agreement with these weak labels is not an independent accuracy estimate.

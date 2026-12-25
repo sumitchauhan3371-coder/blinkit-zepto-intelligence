@@ -13,14 +13,6 @@ from analysis import dump, summary, classify, monitor
 
 OUT=ROOT/'outputs'
 
-def render():
-    read=lambda f:(ROOT/f).read_text(encoding='utf8')
-    html=read('src/dashboard.html')
-    for tag,file in [('STYLE','src/style.css'),('ENGINE','src/engine.js'),('APP','src/app.js'),
-                     ('RULES','src/rules.json'),('MODEL','outputs/model.json'),('DATA','outputs/dashboard.json')]:
-        html=html.replace('%%'+tag+'%%',read(file))
-    (ROOT/'index.html').write_text(html,encoding='utf8',newline='\n')
-
 def run(raw):
     OUT.mkdir(exist_ok=True)
     d=load_data(raw)
@@ -65,10 +57,11 @@ if __name__=='__main__':
     cli.add_argument('--render-only',action='store_true')
     cli.add_argument('--analysis-only',action='store_true')
     args=cli.parse_args()
+    if args.render_only and args.analysis_only:
+        cli.error('Choose one build mode')
     if not args.render_only:
         run(args.raw)
     if not args.analysis_only:
-        render()
         from bi.build import build
         build()
 

@@ -34,4 +34,4 @@ The BI extract has one row per brand, week and topic. Brand-week totals repeat n
 
 ## Checks
 
-The repository checks compare SQL views, embedded BI sources, XML field bindings, report geometry, generated HTML, confusion matrices and forecasts. Full verification runs the JavaScript engine on 5,123 examples and reproduces the training pipeline’s held-out predictions, rule matches and topic F1 values. The desktop reports have been structurally checked. Visual rendering and expression execution in Power BI Desktop and Tableau still require a desktop check.
+The repository checks compare SQL views, embedded BI sources, XML field bindings, report geometry, confusion matrices and forecasts. Full verification runs the Python scorer on 5,123 examples and reproduces the training pipeline’s held-out predictions, rule matches and topic F1 values. The desktop reports have been structurally checked. Visual rendering and expression execution in Power BI Desktop and Tableau still require a desktop check.

@@ -1,15 +1,41 @@
 # BasketWatch · Blinkit vs Zepto
 
-[Open the private dashboard](https://basketwatch-sc3371.rationalcress128.chatgpt.site) · [Desktop reports](bi/README.md) · [Data sources](data/README.md) · [Technical notes](docs/methods.md)
+[Desktop reports](bi/README.md) · [Data sources](data/README.md) · [Technical notes](docs/methods.md)
 
 **What should each team investigate first?** BasketWatch compares complaint themes in two samples of Play Store reviews, flags unusual weeks and lets you try new feedback in a local text classifier.
 
-### Open in a minute
+## Explore the sample
 
-1. Select **Code → Download ZIP**, then **Extract All**. Double-click `index.html` to open the entire dashboard offline in Chrome or Edge. No installation, server or key is needed.
-2. Select **Complaints → Refunds & returns**. Check the counts and weekly pattern behind the gap. Use **Last 4 weeks** to see whether the difference persists.
-3. In **Review lab**, try the English, Hindi or Hinglish examples, then enter your own text. It stays in the browser. **Model results** shows where the predictions fail.
-4. For desktop tools, open `bi/PowerBI/BasketWatch.pbip` and click **Home → Refresh**, or open `bi/Tableau/BasketWatch.twbx`.
+- **Brand comparison** switches between one and eleven weeks of results. The last four weeks include 1,892 reviews.
+- **Complaint explorer** shows topic gaps, Wilson intervals and the issues mentioned in the same review. Of 159 low-rated Blinkit reviews mentioning refunds or returns, 91 also mentioned support.
+- **Weekly alerts** separates preliminary changes from signals that survive adjustment across all 126 comparisons. Adjust the minimum rise to see how many are left.
+- **Review lab** accepts English and a limited set of Hindi and Hinglish phrases. The Streamlit server processes the text in memory. Use fictional examples without personal details.
+- **Model results** breaks errors down by brand and rating. The three-star class has the weakest recall.
+
+## Run the dashboard
+
+Use Python 3.12. Download the ZIP from **Code**, extract it and open a terminal in the directory containing `app.py`. On Windows, run these commands in PowerShell.
+
+```powershell
+py -3.12 -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m streamlit run app.py
+```
+
+For macOS or Linux, use `python3.12 -m venv .venv` and replace `.venv\Scripts\python` with `.venv/bin/python`. Once installed, the app reads the bundled snapshot locally. No account, API key or data download is needed to explore it. Stop the server with Ctrl+C.
+
+## Verify the results
+
+Run in the same environment. On Windows, substitute `.venv\Scripts\python` for `python` below.
+
+```bash
+python verify.py
+python -m unittest discover -s tests -v
+```
+
+## Open the desktop reports
+
+Use [Power BI](bi/PowerBI/BasketWatch.pbip) or [Tableau](bi/Tableau/BasketWatch.twbx) after extracting the project. See the [desktop instructions](bi/README.md).
 
 ### Findings from 11 May through 26 July 2026
 
@@ -39,24 +65,16 @@ These are proposed experiments. Both sources are public snapshots with selection
 - **SQL.** Open [the SQLite database](outputs/basketwatch.sqlite) with a SQLite viewer and query `brand_summary`, `topic_share`, `weekly_changes` or `topic_gap`. The [view definitions](sql/analysis.sql) show the denominators and calculations. The [weekly CSV](outputs/weekly.csv) and [signals CSV](outputs/signals.csv) work in spreadsheet tools.
 - **BI.** Both formats embed the same verified 198 aggregate rows. Power BI includes two pages and 15 DAX measures. Tableau includes two dashboards and 14 worksheets.
 
-### Verify or rebuild
+## Rebuild from the original snapshots
 
-Run from the extracted project folder. Only developers who want to rerun the analysis need Python. The snapshot checks use Python 3.11 or 3.12 and the standard library. JavaScript tests use Node.js 20 or later.
+The following commands download the two pinned review exports, check their hashes and refit the models. Use a private working directory. The raw reviews are excluded from Git. Regenerating the reports will replace manual edits.
 
-```powershell
-py verify.py
-node tests/engine.test.js
+```bash
+python -m pip install -r requirements-train.txt
+python build.py
+python verify.py --full
 ```
 
-To refit on the pinned downloads and compare browser predictions against Python for every evaluation record, use Python 3.11 or 3.12 on Windows. The first rebuild downloads the original snapshots and verifies both checksums. Save manual edits to the BI reports separately before rebuilding.
-
-```powershell
-py -3.11 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe build.py
-.\.venv\Scripts\python.exe verify.py --full
-```
-
-On macOS or Linux, use `python3 -m venv .venv` and replace the Windows interpreter path with `.venv/bin/python`. Run `python build.py --render-only` in that environment to rebuild HTML and both reports from the packaged model and aggregates without downloading data.
+Full verification compares the Python scorer against all 5,123 evaluation predictions and checks rule matches and topic F1. Use `python build.py --render-only` to regenerate just the BI reports or `--analysis-only` to skip them.
 
 This independent portfolio study is unaffiliated with either company.

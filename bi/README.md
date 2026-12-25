@@ -14,4 +14,4 @@ Open [BasketWatch.twbx](Tableau/BasketWatch.twbx) in Tableau Desktop. Leave the 
 
 ## Updating the reports
 
-From the repository root, `python build.py --render-only` regenerates the HTML and overwrites the generated reports using the snapshot. Back up any desktop changes you want to keep. Run `python bi/verify_bi.py` for structural and data checks. See the [validation scope](../docs/methods.md).
+From the repository root, `python build.py --render-only` overwrites the generated reports using the snapshot. Back up any desktop changes you want to keep. Run `python bi/verify_bi.py` for structural and data checks. See the [validation scope](../docs/methods.md).
